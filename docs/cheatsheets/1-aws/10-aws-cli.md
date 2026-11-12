@@ -54,6 +54,8 @@ After installing the AWS CLI, you need to configure it to access your AWS resour
 involves creating an IAM user, generating an access key and secret access key, and configuring the CLI with the 
 access keys.
 
+> Prefer temporary credentials: see [Authentication with aws login](#authentication-with-aws-login) instead of long-term access keys.
+
 You can configure the AWS CLI by using the **aws configure** command. The command prompts you to enter your 
 AWS access key ID, secret access key, default region, and default output format.
 
@@ -87,6 +89,78 @@ aws_secret_access_key=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 region=us-west-2
 output=json
 ```
+
+## Authentication with aws login
+`aws login` signs in to the AWS CLI with your AWS Management Console credentials through the browser. It is the 
+recommended replacement for long-term `aws_access_key_id` and `aws_secret_access_key` pairs created with 
+`aws configure`.
+
+### Why it replaces aws_access_key_id and aws_secret_access_key
+
+- **Temporary credentials:** the session is valid for up to 12 hours. Access keys never expire until you rotate or delete them.
+- **Nothing long-lived on disk:** no secret in `~/.aws/credentials` to leak, share, or commit by mistake.
+- **No IAM user keys to manage:** no creating, rotating, or auditing access keys.
+- **Reuses your console sign-in:** works for root, IAM users, or federation with IAM, so the same sign-in controls apply.
+- **One login for all tools:** the same credentials work in the AWS CLI, AWS SDKs, and AWS Tools for PowerShell.
+- **Controllable through IAM:** access can be allowed or denied per sign-in method (see the ARNs below).
+
+| | Access keys (`aws configure`) | `aws login` |
+|---|---|---|
+| Credential lifetime | Permanent until rotated | Temporary (up to 12 hours) |
+| Stored on disk | Plain-text secret | Short-lived session only |
+| Leak impact | Valid until revoked | Expires on its own |
+| Setup | Create IAM user and key | Sign in with the console |
+
+> If you use IAM Identity Center, use `aws sso login --profile <profile-name>` instead.
+
+### Prerequisites
+
+- AWS CLI **2.32.0 or later** (`aws --version`).
+- Access to sign in to the AWS Management Console as the root user, an IAM user, or through federation with IAM.
+- The `SignInLocalDevelopmentAccess` managed policy attached to your IAM user, role, or group. Root users don't need it.
+
+### Step by step
+
+**Step 1: Verify the CLI version**
+
+```shell
+$ aws --version
+```
+
+**Step 2: Start the login**
+
+```shell
+$ aws login
+```
+
+The CLI opens your default browser. Sign in with your console credentials and approve the request.
+
+Optional parameters:
+
+```shell
+$ aws login --profile profile1        # authenticate a specific profile
+$ aws login --region us-west-2        # authenticate in a specific region
+$ aws login --remote                  # cross-device login when no browser is available
+```
+
+**Step 3: Verify the session**
+
+```shell
+$ aws sts get-caller-identity
+```
+
+**Step 4: End the session**
+
+```shell
+$ aws logout
+```
+
+To restrict who can use each method, reference these resource ARNs in an IAM policy:
+
+- `arn:aws:signin:<region>:<account-id>:oauth2/public-client/localhost`: same-device login (`aws login`)
+- `arn:aws:signin:<region>:<account-id>:oauth2/public-client/remote`: cross-device login (`aws login --remote`)
+
+Reference: [Sign in through the AWS Command Line Interface](https://docs.aws.amazon.com/signin/latest/userguide/command-line-sign-in.html)
 
 ## Working with multiple AWS profiles
 Working with multiple AWS profiles is a common scenario for many AWS users, especially those who have multiple AWS 
