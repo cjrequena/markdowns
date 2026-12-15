@@ -25,7 +25,7 @@ The most important and commonly used git commands, plus tips for undoing mistake
 
 ---
 
-## **Configuration**
+## Configuration
 
 ### Identity & Defaults
 ```bash
@@ -62,7 +62,7 @@ git config --global alias.lg "log --oneline --graph --decorate --all"
 
 ---
 
-## **Creating Repositories**
+## Creating Repositories
 
 ```bash
 git init                                # Create a new local repository
@@ -75,7 +75,7 @@ git clone --recurse-submodules <url>    # Clone including submodules
 
 ---
 
-## **Staging & Committing**
+## Staging & Committing
 
 ### Status & Diffs
 ```bash
@@ -117,7 +117,7 @@ git rm -r --cached <path>               # Stop tracking a now-ignored path
 
 ---
 
-## **Branching**
+## Branching
 
 ```bash
 git branch                              # List local branches
@@ -137,7 +137,7 @@ git branch --merged                     # Branches already merged into HEAD
 
 ---
 
-## **Merging & Rebasing**
+## Merging & Rebasing
 
 ### Merging
 ```bash
@@ -181,7 +181,7 @@ git cherry-pick --continue | --abort
 
 ---
 
-## **Remotes**
+## Remotes
 
 ### Managing Remotes
 ```bash
@@ -209,7 +209,7 @@ git push origin --delete <branch>       # Delete a remote branch
 
 ---
 
-## **Inspecting History**
+## Inspecting History
 
 ### Log
 ```bash
@@ -236,7 +236,7 @@ git shortlog -sn                        # Commit count per author
 
 ---
 
-## **Undoing Changes**
+## Undoing Changes
 
 ### Working Tree & Index
 ```bash
@@ -268,7 +268,7 @@ git switch -c rescue <commit>           # Recover a deleted branch/commit
 
 ---
 
-## **Stashing**
+## Stashing
 
 ```bash
 git stash                               # Stash tracked changes
@@ -288,7 +288,7 @@ git stash clear                         # Delete all stashes
 
 ---
 
-## **Rewriting History**
+## Rewriting History
 
 > Only rewrite commits that haven't been shared, or coordinate with your team and push with `--force-with-lease`.
 
@@ -326,7 +326,7 @@ git push --force --all && git push --force --tags
 
 ---
 
-## **Tags**
+## Tags
 
 ```bash
 git tag                                 # List tags
@@ -343,7 +343,7 @@ git describe --tags                     # Nearest tag to HEAD
 
 ---
 
-## **Advanced**
+## Advanced
 
 ### Worktrees
 ```bash
@@ -388,7 +388,7 @@ git maintenance start                   # Schedule background maintenance
 
 ---
 
-## **Hooks**
+## Hooks
 
 Scripts in `.git/hooks/` (or a directory set via `core.hooksPath`) that run on git events. Make them executable; a non-zero exit aborts the action.
 
@@ -406,7 +406,7 @@ git commit --no-verify                  # Skip pre-commit and commit-msg hooks
 
 ---
 
-## **Help**
+## Help
 
 ```bash
 git help <command>                      # Full manual page
